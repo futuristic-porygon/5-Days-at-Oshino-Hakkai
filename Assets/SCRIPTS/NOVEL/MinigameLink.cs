@@ -9,16 +9,21 @@ public class MinigameLink : MonoBehaviour
     [SerializeField] private GameObject[] storyObjects;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private Image vignetteImage;
+    [SerializeField] private Image blackImage;
     [SerializeField] private GameObject sleepPanel;
     [SerializeField] private float explorationTime = 60f;
+    [SerializeField] private float blackFadeTime = 2f;
     [SerializeField] private float returnDelay = 2f;
 
     private string currentScene = "";
     private bool isExploring;
     private bool isSleeping;
     private float sleepTimer;
+    private float blackTimer;
     private float returnTimer;
     private MicrogameTimer microgameTimer;
+    private bool puzzleStarted;
+    private float puzzleStartTime;
 
     void Start()
     {
@@ -37,9 +42,12 @@ public class MinigameLink : MonoBehaviour
         isExploring = true;
         isSleeping = false;
         sleepTimer = explorationTime;
+        blackTimer = 0f;
         LoadMinigame(sceneName);
-        SetVignette(0f);
+        SetAlpha(vignetteImage, 0f);
+        SetAlpha(blackImage, 0f);
         vignetteImage.gameObject.SetActive(true);
+        blackImage.gameObject.SetActive(true);
     }
 
     void LoadMinigame(string sceneName)
@@ -48,6 +56,7 @@ public class MinigameLink : MonoBehaviour
         GameData.minigameFinished = false;
         returnTimer = 0f;
         microgameTimer = null;
+        puzzleStarted = false;
         SetStoryVisible(false);
         SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
     }
@@ -65,10 +74,24 @@ public class MinigameLink : MonoBehaviour
     void UpdatePuzzle()
     {
         if (microgameTimer == null)
+        {
             microgameTimer = FindAnyObjectByType<MicrogameTimer>();
+            if (microgameTimer != null)
+                puzzleStartTime = microgameTimer.GetTimeRemaining();
+        }
 
         if (microgameTimer != null)
+        {
             timerText.text = Mathf.CeilToInt(microgameTimer.GetTimeRemaining()).ToString();
+
+            if (!puzzleStarted)
+            {
+                if (microgameTimer.GetTimeRemaining() < puzzleStartTime)
+                    puzzleStarted = true;
+
+                SetPiecesEnabled(puzzleStarted);
+            }
+        }
 
         if (GameData.minigameFinished)
         {
@@ -78,14 +101,32 @@ public class MinigameLink : MonoBehaviour
         }
     }
 
+    void SetPiecesEnabled(bool enabled)
+    {
+        ItemDragger[] pieces = FindObjectsByType<ItemDragger>(FindObjectsSortMode.None);
+        for (int i = 0; i < pieces.Length; i++)
+        {
+            Collider2D pieceCollider = pieces[i].GetComponent<Collider2D>();
+            if (pieceCollider != null)
+                pieceCollider.enabled = enabled;
+        }
+    }
+
     void UpdateExploration()
     {
         if (isSleeping) return;
 
-        sleepTimer -= Time.deltaTime;
-        SetVignette(1f - sleepTimer / explorationTime);
+        if (sleepTimer > 0f)
+        {
+            sleepTimer -= Time.deltaTime;
+            SetAlpha(vignetteImage, 1f - sleepTimer / explorationTime);
+            return;
+        }
 
-        if (sleepTimer <= 0f)
+        blackTimer += Time.deltaTime;
+        SetAlpha(blackImage, blackTimer / blackFadeTime);
+
+        if (blackTimer >= blackFadeTime)
         {
             isSleeping = true;
             sleepPanel.SetActive(true);
@@ -111,17 +152,18 @@ public class MinigameLink : MonoBehaviour
             storyObjects[i].SetActive(visible);
     }
 
-    void SetVignette(float alpha)
+    void SetAlpha(Image image, float alpha)
     {
-        Color color = vignetteImage.color;
+        Color color = image.color;
         color.a = alpha;
-        vignetteImage.color = color;
+        image.color = color;
     }
 
     void HideMinigameUI()
     {
         timerText.gameObject.SetActive(false);
         vignetteImage.gameObject.SetActive(false);
+        blackImage.gameObject.SetActive(false);
         sleepPanel.SetActive(false);
     }
 }

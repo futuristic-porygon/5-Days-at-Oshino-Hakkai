@@ -36,6 +36,9 @@ public class StoryManager : MonoBehaviour
     [Header("Minijuegos")]
     [SerializeField] private MinigameLink minigameLink;
 
+    [Header("Final")]
+    [SerializeField] private GameObject endPanel;
+
     [System.Serializable]
     public struct SpriteMapping { public string id; public Sprite sprite; }
 
@@ -86,6 +89,8 @@ public class StoryManager : MonoBehaviour
 
         if (characterImage != null)
             originalCharPos = characterImage.rectTransform.anchoredPosition;
+
+        if (endPanel != null) endPanel.SetActive(false);
 
         GoToBlock(startBlock);
     }
@@ -310,6 +315,7 @@ public class StoryManager : MonoBehaviour
 
     void ShowLine(string line)
     {
+        line = line.Replace("{nombre}", GameData.PlayerName);
         int colonIndex = line.IndexOf(':');
         string currentSpeaker = "";
         string currentText = line;
@@ -476,6 +482,7 @@ public class StoryManager : MonoBehaviour
         dialoguePanel.SetActive(false);
         choicesPanel.SetActive(false);
         SetContinueIndicatorActive(false);
+        if (endPanel != null) endPanel.SetActive(true);
     }
 
     void SetContinueIndicatorActive(bool active)

@@ -3,7 +3,7 @@
 @ Personaje tutora_feliz
 Tutora: ¡Bienvenidos al campamento de Oshino Hakkai!
 @ Personaje hana_normal
-Hana: Oye, tú eres el nuevo, ¿verdad?
+Hana: ¿{nombre}? Tú eres el nuevo, ¿verdad?
 >Sí, mucho gusto | afecto_hana +5 | Amable | -> Amable
 >Me equivoqué de autobús | afecto_hana -2 | Broma | -> Broma
 

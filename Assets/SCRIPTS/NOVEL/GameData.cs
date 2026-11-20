@@ -8,6 +8,7 @@ public static class GameData
 
     public static HashSet<string> flags = new HashSet<string>();
     public static bool minigameFinished = false;
+    public static string PlayerName = "";
 
     public static void AddAffection(string change)
     {
