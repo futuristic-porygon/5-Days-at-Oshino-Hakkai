@@ -52,6 +52,7 @@ public class StoryManager : MonoBehaviour
     private string[] lines;
     private int currentLine;
     private bool waitingChoice;
+    private int choiceStartLine;
     private bool isShowingAffection = false;
 
     private CanvasGroup indicatorCanvasGroup;
@@ -346,6 +347,7 @@ public class StoryManager : MonoBehaviour
 
     void ShowChoices(int firstLineIndex)
     {
+        choiceStartLine = firstLineIndex;
         waitingChoice = true;
         choicesPanel.SetActive(true);
         SetContinueIndicatorActive(false);
@@ -371,23 +373,9 @@ public class StoryManager : MonoBehaviour
     {
         if (!waitingChoice) return;
 
-        int choiceLineIndex = -1;
-        int foundChoices = 0;
-
-        for (int i = 0; i < lines.Length; i++)
-        {
-            if (lines[i].Trim().StartsWith(">"))
-            {
-                if (foundChoices == index)
-                {
-                    choiceLineIndex = i;
-                    break;
-                }
-                foundChoices++;
-            }
-        }
-
-        if (choiceLineIndex == -1) return;
+        int choiceLineIndex = choiceStartLine + index;
+        if (choiceLineIndex >= lines.Length) return;
+        if (!lines[choiceLineIndex].Trim().StartsWith(">")) return;
 
         string[] parts = lines[choiceLineIndex].Trim().Split('|');
         string affectionChange = parts.Length > 1 ? parts[1].Trim() : "";
