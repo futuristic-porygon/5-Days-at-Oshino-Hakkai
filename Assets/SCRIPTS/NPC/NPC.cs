@@ -222,6 +222,7 @@ public class NPC : MonoBehaviour, IInteractable
         }
 
         selectedGift = null;
+        giftSystem.ApplyAffection(selectedReaction);
 
         dialogueManager.SetDialogueText(selectedReactionText);
         dialogueManager.ClearChoices();

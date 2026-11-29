@@ -20,12 +20,41 @@ Hana: Jajaja... qué chistoso.
 
 #Casas
 @ Fondo interiortienda
+@ Personaje ruka_normal
+Ruka: Oye, {nombre}, ¿me ayudas con las estacas?
+>Claro, vamos | afecto_ruka +5 | AyudoRuka | -> RukaAyuda
+>Mejor hazlo tú | afecto_ruka -3 | IgnoroRuka | -> RukaSola
+
+#RukaAyuda
+@ Personaje ruka_feliz
+Ruka: ¡Gracias! Entre los dos acabamos rápido.
+-> ArmarCasas
+
+#RukaSola
+@ Personaje ruka_triste
+Ruka: Ah... está bien, lo hago yo.
+-> ArmarCasas
+
+#ArmarCasas
 @ Personaje tutora_normal
 Tutora: Bueno, ¡a armar las casas de campaña!
 !MINIJUEGO Microgame
 @ Personaje hana_triste
 Hana: Nos vemos al rato.
 !EXPLORAR MiniGame
+@ Personaje tutora_normal
+Tutora: ¡A cenar! Siéntense donde quieran.
+>Sentarme con Hana | afecto_hana +3 | CenaHana | -> CenaHana
+>Sentarme con Ruka | afecto_ruka +3 | CenaRuka | -> CenaRuka
+
+#CenaHana
+@ Personaje hana_feliz
+Hana: ¡Qué bueno que te sentaste conmigo!
+-> EvaluarFinal
+
+#CenaRuka
+@ Personaje ruka_feliz
+Ruka: Gracias por acompañarme.
 -> EvaluarFinal
 
 #EvaluarFinal
