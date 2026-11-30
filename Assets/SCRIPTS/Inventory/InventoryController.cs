@@ -56,14 +56,16 @@ public class InventoryController : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        for (int i = 0; i < slotCount; i++)//Crea slots nuevos
+        //for (int i = 0; i < slotCount; i++)//Crea slots nuevos //EV was here: creaba 2 slots por el Slot Count del Inspector, solo debe haber 1
+        for (int i = 0; i < 1; i++) //EV was here
         {
             Instantiate(slotPrefab, inventoryPanel.transform);
         }
         //Crea los items en el savefile en los lugares en los que estaban guardados
         foreach (InventorySaveData data in inventorySaveData)
         {
-            if(data.slotIndex < slotCount)
+            //if(data.slotIndex < slotCount) //EV was here: con 1 slot, un objeto guardado en el slot 2 buscaria un slot que no existe
+            if(data.slotIndex < 1) //EV was here
             {
                 Slot slot = inventoryPanel.transform.GetChild(data.slotIndex).GetComponent<Slot>();
                 GameObject itemPrefab = itemDictionary.GetItemPrefab(data.itemID);

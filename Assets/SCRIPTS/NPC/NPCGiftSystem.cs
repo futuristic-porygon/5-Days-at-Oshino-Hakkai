@@ -5,7 +5,7 @@ public class NPCGiftSystem : MonoBehaviour
 {
     public NPCGiftData giftData;
 
-    public string affectionName = "afecto_hana";
+    public string affectionName = "afecto_ruka";
     public int loveAmount = 5;
     public int likeAmount = 3;
     public int dislikeAmount = -3;

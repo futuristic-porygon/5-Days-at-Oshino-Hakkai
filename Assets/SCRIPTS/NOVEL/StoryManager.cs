@@ -451,8 +451,10 @@ public class StoryManager : MonoBehaviour
         int targetValue = int.Parse(parts[2].Trim());
 
         int currentValue = 0;
-        if (varName == "afecto_hana") currentValue = GameData.afecto_hana;
-        else if (varName == "afecto_ruka") currentValue = GameData.afecto_ruka;
+        if (varName == "afecto_ruka") currentValue = GameData.afecto_ruka;
+        else if (varName == "afecto_karin") currentValue = GameData.afecto_karin;
+        else if (varName == "afecto_hinode") currentValue = GameData.afecto_hinode;
+        else if (varName == "afecto_haruto") currentValue = GameData.afecto_haruto;
 
         switch (op)
         {

@@ -1,0 +1,40 @@
+#Dia0
+@ Fondo escuela
+@ Personaje tutora_feliz
+???: ¡Muy buen día a todos! Que bueno que obtuvieron permiso todos para poder tener esta excursión.
+(Esa es la enfermera de la escuela, tan alegre y llena de energía como siempre)
+???: Veo que tú también nos acompañas, {nombre}! Honestamente tenía mis reservas al pensar que ibas a venir con nosotros ya que acabas de unirte al club de camping hace una semana.
+(La verdad es que no tenía muchas ganas de venir, pero de alguna manera tomé las energías para venir a la escuela durante la golden week)
+{nombre}: Jeje, supongo que quería probar algo nuevo durante estas vacaciones en lugar de pasarlas dentro de mi casa.
+???: Genial! Como habrás leído en el permiso que te dí la semana pasada, vamos a ir a la reserva Oshino Hakkai a unas cuantas horas de la escuela para pasar unos días explorando y poniendo en práctica nuestras habilidades para acampar.
+Tutora-sensei: Ah pero que descuidada soy, soy Tutora-sensei, la tutora del club de camping. Hasta hace poco no sabía del mundo de acampar, pero Karin-chan me pidió ser la encargada del club.
+Tutora-sensei: Chicos, ahora es su turno de presentarse. Sean amables con {nombre}-san. ¿Quién empieza?
+@ Personaje karin_normal
+Karin: Eeeto… supongo que yo empiezo. Soy Karin…. eto…. Estoy en tercer grado…. eto…. me gusta llevarme las cosas tranquilas….
+@ Personaje tutora_normal
+Tutora: Bien! Gracias Karin. Haruto, ¿quieres seguir tu?
+@ Personaje haruto_normal
+Haruto: Y-yo!? P-pues, m-mi nombre e-es Haruto. S-soy de segundo grado…. U-un gusto conocerte {nombre}
+@ Personaje tutora_normal
+Tutora: Muy bien, tu turno Hinode.
+@ Personaje hinode_normal
+Hinode: Seguramente has oido de mi alrededor de la escuela, pero por si acaso mi nombre es Hinode. Estoy cursando el segundo año y he sido parte del club de voleibol además del club de camping por varios meses. Desde entonces he sido la estrella del club y hemos ganado el torneo regional por-
+@ Personaje tutora_normal
+Tutora: Ok creo que con esa basta Hinode, jaja. Por ultimo, Ruka!
+@ Personaje ruka_normal
+Ruka: Holi Soy Ruka <3 Soy de primer año al igual que {nombre} pero soy de la clase A! Mi tipo de sangre es O y me gusta mucho ir de compras.
+@ Personaje tutora_normal
+Tutora: Excelente, solo faltas tu {nombre}. Cuéntanos más sobre ti.
+(Todos son joyitas de personajes…)
+{nombre}: Bueno, yo soy {nombre}. Curso el primer año de preparatoria y recién me uní al club de camping. Quedo a su cuidado!
+@ Personaje tutora_feliz
+Tutora: Genial, ahora que nos conocemos todos, podemos ir más tranquilos en camino a Oshino Hakkai!
+@ Fondo campamento
+Tutora: Llegamos! Fue un viaje divertido, pero ahora nos toca preparar el área donde nos vamos a quedar estos días.
+@ Personaje tutora_normal
+Tutora: Como es tu primera vez acampando {nombre}-san, dejame darte una breve explicación de cómo preparar todo…
+!MINIJUEGO Microgame
+@ Personaje tutora_feliz
+Tutora: Veo que aprendes rápido {nombre}-san! Me alegra que te hayas unido al club de camping.
+Tutora: Hora de dormir chicos! Mañana oficialmente comienza el primer día de la excursión.
+!EXPLORAR MiniGame

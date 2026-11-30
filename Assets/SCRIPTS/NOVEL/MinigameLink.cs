@@ -11,6 +11,7 @@ public class MinigameLink : MonoBehaviour
     [SerializeField] private Image vignetteImage;
     [SerializeField] private Image blackImage;
     [SerializeField] private GameObject sleepPanel;
+    [SerializeField] private GameObject winPanel;
     [SerializeField] private float explorationTime = 60f;
     [SerializeField] private float blackFadeTime = 2f;
     [SerializeField] private float returnDelay = 2f;
@@ -18,6 +19,7 @@ public class MinigameLink : MonoBehaviour
     private string currentScene = "";
     private bool isExploring;
     private bool isSleeping;
+    private bool explorationWon;
     private float sleepTimer;
     private float blackTimer;
     private float returnTimer;
@@ -43,6 +45,7 @@ public class MinigameLink : MonoBehaviour
         isSleeping = false;
         sleepTimer = explorationTime;
         blackTimer = 0f;
+        explorationWon = false;
         LoadMinigame(sceneName);
         SetAlpha(vignetteImage, 0f);
         SetAlpha(blackImage, 0f);
@@ -114,7 +117,7 @@ public class MinigameLink : MonoBehaviour
 
     void UpdateExploration()
     {
-        if (isSleeping) return;
+        if (isSleeping || explorationWon) return;
 
         if (sleepTimer > 0f)
         {
@@ -165,5 +168,13 @@ public class MinigameLink : MonoBehaviour
         vignetteImage.gameObject.SetActive(false);
         blackImage.gameObject.SetActive(false);
         sleepPanel.SetActive(false);
+        winPanel.SetActive(false);
+    }
+
+    public void WinExploration()
+    {
+        if (!isExploring || isSleeping || explorationWon) return;
+        explorationWon = true;
+        winPanel.SetActive(true);
     }
 }

@@ -3,8 +3,10 @@ using UnityEngine;
 
 public static class GameData
 {
-    public static int afecto_hana;
     public static int afecto_ruka;
+    public static int afecto_karin;
+    public static int afecto_hinode;
+    public static int afecto_haruto;
 
     public static HashSet<string> flags = new HashSet<string>();
     public static bool minigameFinished = false;
@@ -22,8 +24,10 @@ public static class GameData
 
         switch (name)
         {
-            case "afecto_hana": afecto_hana += amount; break;
             case "afecto_ruka": afecto_ruka += amount; break;
+            case "afecto_karin": afecto_karin += amount; break;
+            case "afecto_hinode": afecto_hinode += amount; break;
+            case "afecto_haruto": afecto_haruto += amount; break;
         }
     }
 
