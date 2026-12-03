@@ -5,6 +5,22 @@ public class NPCGiftSystem : MonoBehaviour
 {
     public NPCGiftData giftData;
 
+    public string affectionName = "afecto_ruka";
+    public int loveAmount = 5;
+    public int likeAmount = 3;
+    public int dislikeAmount = -3;
+
+    public void ApplyAffection(GiftReaction reaction)
+    {
+        int amount = 0;
+
+        if (reaction == GiftReaction.Love) amount = loveAmount;
+        if (reaction == GiftReaction.Like) amount = likeAmount;
+        if (reaction == GiftReaction.Dislike) amount = dislikeAmount;
+
+        GameData.AddAffection(affectionName + " " + amount);
+    }
+
     public GiftReaction GetGiftReaction(Item givenItem, out string reactionText)
     {
         foreach (NPCGiftPreference preference in giftData.giftPreferences)

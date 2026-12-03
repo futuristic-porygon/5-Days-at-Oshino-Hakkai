@@ -140,11 +140,18 @@ public class MicrogameTimer : MonoBehaviour
         }
 
         onTimeUp?.Invoke();
+        Debug.Log("Time's up"); //EV was here
+        GameData.minigameFinished = true; //EV was here
     }
 
     public void StopTimer()
     {
         isRunning = false;
+    }
+
+    public float GetTimeRemaining() //EV was here
+    {
+        return timeRemaining;
     }
 
     private void UpdateVignette()

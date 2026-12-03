@@ -17,6 +17,8 @@ public class MicrogameManager : MonoBehaviour
 
         isFinished = true;
         timer.StopTimer();
+        Debug.Log("Finish"); //EV was here
+        GameData.minigameFinished = true; //EV was here
 
         victoryPanel.SetActive(true);
     }

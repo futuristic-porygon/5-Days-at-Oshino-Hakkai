@@ -92,6 +92,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3924484597311312790, guid: 1264bc74b585ac540bd0727d5940a1f1, type: 3}
+      propertyPath: ID
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8576296461534875463, guid: 1264bc74b585ac540bd0727d5940a1f1, type: 3}
       propertyPath: m_Name
       value: PoisonItem Variant

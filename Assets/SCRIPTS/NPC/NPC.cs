@@ -58,7 +58,7 @@ public class NPC : MonoBehaviour, IInteractable
         isDialogueActive = true;
         dialogueIndex = 0;
       
-        dialogueManager.SetNPCInfo(dialogueData.name);
+        dialogueManager.SetNPCInfo(dialogueData.npcName);
         dialogueManager.ShowDialogueUI(true);
         PauseManager.SetPause(true);
 
@@ -222,6 +222,7 @@ public class NPC : MonoBehaviour, IInteractable
         }
 
         selectedGift = null;
+        giftSystem.ApplyAffection(selectedReaction);
 
         dialogueManager.SetDialogueText(selectedReactionText);
         dialogueManager.ClearChoices();
