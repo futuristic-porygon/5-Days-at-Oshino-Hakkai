@@ -19,3 +19,9 @@ MonoBehaviour:
   - item: {fileID: 8882455560621628311, guid: 56bc85fc26a58d44aaef29a1590bad19, type: 3}
     reaction: 3
     reactionText: ....Por que?
+  - item: {fileID: 4247905618555750736, guid: 5fed60c0203ac8345992316062abf4eb, type: 3}
+    reaction: 1
+    reactionText: Oh nice! gracias.
+  - item: {fileID: 3216278870174157746, guid: 2e3b908ca57a1124990bbe078efc8011, type: 3}
+    reaction: 2
+    reactionText: Gracias.
